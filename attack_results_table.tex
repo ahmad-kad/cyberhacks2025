@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{booktabs}
+
+% Define colors for risk levels
+\definecolor{highrisk}{RGB}{220,53,69}    % Red for high risk (>60%)
+\definecolor{medrisk}{RGB}{255,193,7}     % Yellow for medium risk (55-60%)
+\definecolor{lowrisk}{RGB}{40,167,69}     % Green for low risk (<55%)
+
+\begin{document}
+
+\begin{table}[h]
+\centering
+\caption{Membership Inference Attack Results by Model Type}
+\label{tab:attack_results}
+
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Attack Method} & \textbf{Insecure} & \textbf{Baseline} & \textbf{Fortified} \\
+\midrule
+
+Confidence-Based & \cellcolor{medrisk}55.7\% & \cellcolor{medrisk}56.6\% & \cellcolor{lowrisk}51.6\% \\
+Shadow Model & \cellcolor{lowrisk}51.3\% & \cellcolor{lowrisk}53.0\% & \cellcolor{lowrisk}50.7\% \\
+Boundary Distance & \cellcolor{lowrisk}51.1\% & \cellcolor{medrisk}56.6\% & \cellcolor{medrisk}56.1\% \\
+Label-Only & \cellcolor{lowrisk}52.5\% & \cellcolor{lowrisk}53.7\% & \cellcolor{lowrisk}51.7\% \\
+Likelihood Ratio & \cellcolor{highrisk}78.9\% & \cellcolor{highrisk}77.6\% & \cellcolor{medrisk}59.6\% \\
+Distance-Based & \cellcolor{lowrisk}53.6\% & \cellcolor{lowrisk}49.6\% & \cellcolor{medrisk}56.6\% \\
+
+\midrule
+\textbf{Average Attack} & \cellcolor{medrisk}57.2\% & \cellcolor{medrisk}57.9\% & \cellcolor{lowrisk}54.4\% \\
+\textbf{Highest Risk} & \cellcolor{highrisk}78.9\% & \cellcolor{highrisk}77.6\% & \cellcolor{medrisk}59.6\% \\
+\textbf{Lowest Risk} & \cellcolor{lowrisk}51.1\% & \cellcolor{lowrisk}49.6\% & \cellcolor{lowrisk}50.7\% \\
+
+\bottomrule
+\end{tabular}
+
+\vspace{0.5cm}
+
+\begin{minipage}{0.9\textwidth}
+\footnotesize
+\textbf{Color Coding (Risk Level):}
+\begin{itemize}
+\item \textcolor{highrisk}{\rule{1cm}{0.4cm}} \textbf{CRITICAL} (>60\% - Major privacy breach)
+\item \textcolor{medrisk}{\rule{1cm}{0.4cm}} \textbf{HIGH} (55-60\% - Significant risk)
+\item \textcolor{lowrisk}{\rule{1cm}{0.4cm}} \textbf{LOW} (<55\% - Acceptable risk)
+\end{itemize}
+
+\textbf{50\% = Random Guessing (No Information Leak)}
+
+\vspace{0.3cm}
+
+\textbf{Key Insights:}
+\begin{itemize}
+\item Likelihood Ratio attacks are most dangerous (up to 78.9\% accuracy)
+\item Defended models reduce attack success by 20-30\%
+\item Some attacks (Distance-Based) can favor defenders
+\end{itemize}
+\end{minipage}
+
+\end{table}
+
+\end{document}

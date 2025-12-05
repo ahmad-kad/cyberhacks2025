@@ -1,0 +1,47 @@
+================================================================================
+MEMBERSHIP INFERENCE ATTACK REPORT
+================================================================================
+
+ATTACK RESULTS SUMMARY
+----------------------------------------
+
+INSECURE MODEL:
+   conf_acc: 55.7%
+   shadow_acc: 51.3%
+   boundary_acc: 51.1%
+   label_acc: 52.5%
+   lr_acc: 78.9%
+   dist_acc: 53.6%
+
+BASELINE MODEL:
+   conf_acc: 56.6%
+   shadow_acc: 53.0%
+   boundary_acc: 56.6%
+   label_acc: 53.7%
+   lr_acc: 77.6%
+   dist_acc: 49.6%
+
+SECURE MODEL:
+   conf_acc: 51.6%
+   shadow_acc: 50.7%
+   boundary_acc: 56.1%
+   label_acc: 51.7%
+   lr_acc: 59.6%
+   dist_acc: 56.6%
+
+STATISTICAL ANALYSIS
+----------------------------------------
+
+FEATURE VULNERABILITY ANALYSIS
+----------------------------------------
+   worst smoothness: 0.082
+   area error: 0.067
+   worst area: 0.063
+   worst radius: 0.058
+   worst symmetry: 0.054
+
+RECOMMENDATIONS
+----------------------------------------
+✅ SAFEST MODEL: SECURE
+❌ RISKIEST MODEL: INSECURE
+📋 RECOMMENDATION: Use Fortified model for production deployment
